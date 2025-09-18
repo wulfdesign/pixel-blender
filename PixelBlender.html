@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Blender v1.5</title>
+    <style>
+        /* CSS Variables for theming */
+        :root {
+            --bg-color: #f0f2f5; --card-color: #ffffff; --text-color: #1c1e21;
+            --subtle-text-color: #555; --border-color: #ddd; --input-bg-color: #f0f2f5;
+            --accent-color: #007bff; --accent-hover-color: #0056b3;
+        }
+        [data-theme="dark"] {
+            --bg-color: #121212; --card-color: #1e1e1e; --text-color: #e0e0e0;
+            --subtle-text-color: #aaa; --border-color: #444; --input-bg-color: #333;
+            --accent-color: #0d6efd; --accent-hover-color: #0a58ca;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color); color: var(--text-color);
+            display: grid; place-items: center; min-height: 100vh;
+            margin: 0; padding: 20px; box-sizing: border-box; transition: background-color 0.3s ease;
+        }
+        .container {
+            background-color: var(--card-color); padding: 2rem; border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); width: 100%; max-width: 500px;
+            min-width: 320px; aspect-ratio: 2.5 / 3.5; display: flex; flex-direction: column;
+            transition: background-color 0.3s ease; box-sizing: border-box;
+        }
+        @media (max-height: 700px), (max-width: 420px) {
+            .container { aspect-ratio: auto; height: auto; margin-top: auto; margin-bottom: auto; }
+        }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        h1 { text-align: center; color: var(--text-color); margin: 0; font-size: 1.8rem; }
+        .main-content { flex-grow: 1; }
+        .color-group { margin-bottom: 1rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--subtle-text-color); }
+        .input-wrapper { display: flex; align-items: center; gap: 10px; }
+        input[type="text"] {
+            flex-grow: 1; padding: 10px; border: 1px solid var(--border-color);
+            background-color: var(--input-bg-color); color: var(--text-color);
+            border-radius: 6px; font-size: 1rem; font-family: monospace;
+        }
+        input[type="color"] {
+            min-width: 44px; height: 44px; border: 1px solid var(--border-color);
+            padding: 0; border-radius: 6px; cursor: pointer; background-color: transparent;
+        }
+        select {
+            padding: 10px; border: 1px solid var(--border-color); border-radius: 6px;
+            background-color: var(--input-bg-color); color: var(--text-color);
+        }
+        button {
+            display: block; width: 100%; padding: 12px; background-color: var(--accent-color);
+            color: white; border: none; border-radius: 6px; font-size: 1rem;
+            font-weight: 600; cursor: pointer; margin-top: 1.5rem; transition: background-color 0.2s;
+        }
+        button:hover { background-color: var(--accent-hover-color); }
+        .result { margin-top: 2rem; text-align: center; }
+        #result-swatch { width: 80px; height: 80px; margin: 0 auto 1rem; border: 1px solid var(--border-color); border-radius: 6px; }
+        .result-value { font-family: monospace; font-size: 1.1rem; background-color: var(--input-bg-color); padding: 8px; border-radius: 4px; margin-top: 0.5rem; user-select: all; }
+        footer { text-align: center; margin-top: auto; padding-top: 2rem; font-size: 0.8rem; color: var(--subtle-text-color); }
+        footer a { color: var(--subtle-text-color); text-decoration: underline; }
+        .theme-switch { display: inline-block; height: 24px; position: relative; width: 48px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #ccc; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 24px; }
+        .slider:before { background-color: #fff; bottom: 4px; content: ""; height: 16px; left: 4px; position: absolute; transition: .4s; width: 16px; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--accent-color); }
+        input:checked + .slider:before { transform: translateX(24px); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Pixel Blender</h1>
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+    
+    <div class="main-content">
+        <div class="color-group">
+            <label for="base-color-text">Base Color (What you have)</label>
+            <div class="input-wrapper">
+                <select id="base-color-format"><option value="HEX">HEX</option><option value="RGB">RGB</option><option value="HSL">HSL</option></select>
+                <input type="text" id="base-color-text" value="#DFCFAA">
+                <input type="color" id="base-color-picker" value="#DFCFAA">
+            </div>
+        </div>
+        <div class="color-group">
+            <label for="target-color-text">Target Color (What you want)</label>
+            <div class="input-wrapper">
+                <select id="target-color-format"><option value="HEX">HEX</option><option value="RGB">RGB</option><option value="HSL">HSL</option></select>
+                <input type="text" id="target-color-text" value="#838C6B">
+                <input type="color" id="target-color-picker" value="#838C6B">
+            </div>
+        </div>
+        <button id="calculate-btn">Blend & Toggle Background</button>
+        <div class="result">
+            <div id="result-swatch"></div>
+            <div id="result-hex" class="result-value"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>
+        - Wulf Design Studios
+    </footer>
+</div>
+
+<script>
+    // =================================================================================
+    // PIXEL BLENDER v1.5
+    // A utility to calculate the multiplicative tint color required to transform a 
+    // base color into a target color.
+    //
+    // INSTRUCTIONS FOR FUTURE AIS AND DEVELOPERS:
+    // This is a self-contained, dependency-free HTML file. All logic is in the
+    // <script> tag. The code is organized into logical sections. Please maintain
+    // this structure and keep comments updated when adding new features.
+    //
+    // PROJECT GOALS:
+    // 1. Simplicity: The tool should be intuitive and solve one problem well.
+    // 2. No Dependencies: It must run offline in any modern browser.
+    // 3. Clarity: Code should be readable and well-documented.
+    //
+    // CREDITS:
+    // - Concept, Design, and Development by Wulf Design Studios (https://wulfdesign.itch.io)
+    // - AI-assisted coding, debugging, and feature implementation by Google's Gemini model.
+    //
+    // LICENSE:
+    // This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+    // International License. To view a copy of this license, visit:
+    // http://creativecommons.org/licenses/by-nc-sa/4.0/
+    // =================================================================================
+
+    // --- GLOBAL STATE ---
+    let isBgToggled = false; // Tracks the background toggle state.
+
+    // --- SECTION 1: COLOR CONVERSION UTILITIES ---
+    // This section contains pure helper functions to convert between color formats.
+
+    /** Converts a HEX color string to an RGB object. */
+    function hexToRgb(hex) {
+        let r = 0, g = 0, b = 0;
+        hex = hex.replace(/^#/, '');
+        if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+        if (hex.length === 6) {
+            const bigint = parseInt(hex, 16);
+            r = (bigint >> 16) & 255; g = (bigint >> 8) & 255; b = bigint & 255;
+        }
+        return { r, g, b };
+    }
+    
+    /** Converts an RGB color object to a HEX string. */
+    function rgbToHex(r, g, b) {
+        const toHex = (c) => ('0' + Math.round(c).toString(16)).slice(-2);
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    /** Converts an RGB color object to an HSL object. */
+    function rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0, l = (max + min) / 2;
+        if (max !== min) {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            switch (max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+            }
+            h /= 6;
+        }
+        return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    /** Converts an HSL color object to an RGB object. */
+    function hslToRgb(h, s, l) {
+        h /= 360; s /= 100; l /= 100; let r, g, b;
+        if (s === 0) { r = g = b = l; } 
+        else {
+            const hue2rgb = (p, q, t) => {
+                if (t < 0) t += 1; if (t > 1) t -= 1;
+                if (t < 1 / 6) return p + (q - p) * 6 * t;
+                if (t < 1 / 2) return q;
+                if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+                return p;
+            };
+            const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+            const p = 2 * l - q;
+            r = hue2rgb(p, q, h + 1 / 3); g = hue2rgb(p, q, h); b = hue2rgb(p, q, h - 1 / 3);
+        }
+        return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+    }
+    
+    // --- SECTION 2: CORE LOGIC & UI UPDATES ---
+
+    /** Parses a color string from the input field based on the selected format. */
+    function parseColorString(colorStr, format) {
+        colorStr = colorStr.trim().toLowerCase(); let rgb = { r: 0, g: 0, b: 0 };
+        try {
+            if (format === 'HEX') return hexToRgb(colorStr);
+            if (format === 'RGB') {
+                const match = colorStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                if (match) rgb = { r: parseInt(match[1]), g: parseInt(match[2]), b: parseInt(match[3]) };
+            }
+            if (format === 'HSL') {
+                const match = colorStr.match(/hsla?\((\d+),\s*(\d+)%?,\s*(\d+)%?/);
+                if (match) rgb = hslToRgb(parseInt(match[1]), parseInt(match[2]), parseInt(match[3]));
+            }
+        } catch (e) { console.error("Invalid color format:", e); return { r:0, g:0, b:0 }; }
+        return rgb;
+    }
+
+    /** Main function to perform the calculation and update the primary UI. Returns the final hex color. */
+    function calculateTint() {
+        const baseRgb = parseColorString(document.getElementById('base-color-text').value, document.getElementById('base-color-format').value);
+        const targetRgb = parseColorString(document.getElementById('target-color-text').value, document.getElementById('target-color-format').value);
+
+        const tintR = baseRgb.r === 0 ? 0 : (targetRgb.r / baseRgb.r) * 255;
+        const tintG = baseRgb.g === 0 ? 0 : (targetRgb.g / baseRgb.g) * 255;
+        const tintB = baseRgb.b === 0 ? 0 : (targetRgb.b / baseRgb.b) * 255;
+        
+        const finalR = Math.round(Math.max(0, Math.min(255, tintR)));
+        const finalG = Math.round(Math.max(0, Math.min(255, tintG)));
+        const finalB = Math.round(Math.max(0, Math.min(255, tintB)));
+
+        const resultHex = rgbToHex(finalR, finalG, finalB);
+        
+        document.getElementById('result-swatch').style.backgroundColor = resultHex;
+        document.getElementById('result-hex').textContent = resultHex;
+        
+        return resultHex;
+    }
+
+    // --- SECTION 3: EVENT LISTENERS & INITIALIZATION ---
+
+    /** Sets the theme (dark/light) for the page and saves the preference. */
+    function setTheme(isDark) {
+        document.body.dataset.theme = isDark ? 'dark' : 'light';
+        document.getElementById('theme-toggle').checked = isDark;
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    /** Sets up two-way sync for a color input (text, picker, and format dropdown). */
+    function setupColorInput(textId, pickerId, formatId) {
+        const textInput = document.getElementById(textId);
+        const pickerInput = document.getElementById(pickerId);
+        const formatSelect = document.getElementById(formatId);
+
+        textInput.addEventListener('input', () => { try { pickerInput.value = textInput.value; } catch (e) {} });
+        pickerInput.addEventListener('input', () => { textInput.value = pickerInput.value; formatSelect.value = 'HEX'; calculateTint(); });
+
+        formatSelect.addEventListener('change', () => {
+            const currentRgb = hexToRgb(pickerInput.value);
+            let newText = '';
+            switch(formatSelect.value) {
+                case 'RGB': newText = `rgb(${currentRgb.r}, ${currentRgb.g}, ${currentRgb.b})`; break;
+                case 'HSL': const hsl = rgbToHsl(currentRgb.r, currentRgb.g, currentRgb.b); newText = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`; break;
+                default: newText = pickerInput.value;
+            }
+            textInput.value = newText;
+        });
+    }
+
+    // --- Main "Blend" Button Logic ---
+    document.getElementById('calculate-btn').addEventListener('click', () => {
+        const resultHex = calculateTint();
+        if (isBgToggled) {
+            document.body.style.backgroundColor = ''; // Revert to CSS variable color.
+        } else {
+            document.body.style.backgroundColor = resultHex;
+        }
+        isBgToggled = !isBgToggled; // Flip the toggle state.
+    });
+
+    // --- Initial Page Load Setup ---
+    window.addEventListener('load', () => {
+        // Setup color inputs for syncing and format changes.
+        setupColorInput('base-color-text', 'base-color-picker', 'base-color-format');
+        setupColorInput('target-color-text', 'target-color-picker', 'target-color-format');
+        
+        // Setup theme based on saved preference or system setting, defaulting to dark.
+        const themeToggle = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            setTheme(savedTheme === 'dark');
+        } else {
+            setTheme(true); // Default to dark mode if no preference saved.
+        }
+        themeToggle.addEventListener('change', (e) => setTheme(e.target.checked));
+        
+        // Perform an initial calculation to populate the results.
+        calculateTint();
+    });
+</script>
+</body>
+</html>

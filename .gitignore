@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+
+# Node.js (Good practice to include)
+node_modules/
+package-lock.json
+npm-debug.log
+.env
+
+# Build artifacts (Good practice to include)
+dist/
+build/
