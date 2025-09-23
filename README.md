@@ -1,4 +1,5 @@
-README.md
+### ** README.md
+---
 
 # Pixel Blender
 
@@ -25,7 +26,7 @@ This tool does the math for you. You provide the color you have and the color yo
 -   **100% Offline & Dependency-Free:** A single HTML file that runs anywhere.
 
 ## How to Use
-1.  Download the `pixel-blender.html` file.
+1.  Download the `pixel-blender.html` (renamed to index.html for GitHub) file.
 2.  Double-click it to open it in any modern web browser.
 3.  That's it!
 
