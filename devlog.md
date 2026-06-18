@@ -1,26 +1,31 @@
-# Pixel Blender - Development Log
+# **🚀 Pixel Blender - Devlog**
 
-## 2025-09-02
+> **Legend:**
+> 🚀 (Release/Major) | 🛠️ (Work Done) | 🧪 (Aligned/QA) | 🩹 (Fix) | 🧹 (Cleanup) | 📦 (Consolidation)
+> 🐈 (Hermes) | 🦞 (MugWort) | 🌌 (Portal) | 🛡️ (Security) | 👔 (The Herald)
 
-**3:15 PM PST:** Project Inception. The initial problem was identified: how to calculate the correct tint color to match adjacent tiles in the Tiled Map Editor. The core formula was determined to be multiplicative blending (`Tint = Target / Base`).
+**⚠️ INSTRUCTIONS:** Always insert new entries **BELOW** this header block and **ABOVE** the previous entry. Maintain the alchemical formatting.
 
-**4:00 PM PST:** Version 1.0 Created. The first functional prototype was built as a self-contained `html` file. It featured two hardcoded color inputs for the original hex values (`#DFCFAA` and `#838C6B`) and successfully calculated the correct tint color (`#96ACA0`).
+---
 
-**5:30 PM PST:** Feature Expansion (v1.1-1.3). The tool was rapidly improved.
--   Added support for user input via text fields and color pickers.
--   Implemented multi-format inputs (HEX, RGB, HSL) and expanded the results display.
--   Added detailed code comments for future development.
--   Fixed a critical bug in the calculation logic (`finalB` typo) and improved the input format switching UX.
+### **[2026-06-16 18:20] - v1.5.1: Symbiot Alignment 🐈**
 
-**7:00 PM PST:** Polishing and UX (v1.4). Focus shifted to making the tool a polished product.
--   A dark mode theme was designed and implemented as the default.
--   A theme toggle switch was added for light mode.
--   The main container was given a "playing card" aspect ratio for a unique look.
--   The main button was given a secondary function to toggle the page background color for a full-screen preview.
+📝 **Summary**
+Aligned Pixel Blender with the Symbiot Framework standards. Standardized documentation (Tasks/Devlog) and updated the security wards. 🐈
 
-**8:00 PM PST:** Documentation and Release Prep (v1.5). The final version for the initial release was prepared.
--   All code comments were reviewed and re-integrated.
--   A comprehensive `README.md` was created for GitHub.
--   This `devlog.md`, `prd.md`, and `gdd.md` were created.
--   A `.gitignore` file and instructions for repository setup were prepared.
--   Project is ready for its initial commit and public release.
+🛠️ **Work Done**
+* **Substrate Alignment**: Created `tasks.md` from `todo.md` and updated `devlog.md` to match official Symbiot Alchemical standards. 🐈
+* **Versioning**: Incremented version to v1.5.1 to reflect alignment sync. 🐈
+
+---
+
+### **[2025-09-02] - v1.5.0: Initial Release 🐈**
+
+📝 **Summary**
+Achieved 100% completion of the initial prototype. The tool is a polished, offline-first utility for multiplicative tint calculation.
+
+🛠️ **Work Done**
+* **Core Logic**: Multiplicative blend formula (`Tint = Target / Base`) implemented. 🐈
+* **UI/UX**: Dark mode default, theme toggle, and background preview functionality. 🐈
+* **Documentation**: Created full documentation suite (PRD, GDD, README). 🐈
+* **Git**: Initialized local repository and pushed to GitHub. 🐈

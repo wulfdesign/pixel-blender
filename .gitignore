@@ -1,19 +1,33 @@
-# macOS
+# 🛡️ Pixel Blender - Extreme Protection
+
+# Private Sanctuary
+private/
+/private/
+
+# Dependencies
+node_modules/
+
+# OS/IDE files
 .DS_Store
-
-# Windows
 Thumbs.db
-
-# IDEs and Editors
 .vscode/
 .idea/
+*.swp
+*.swo
 
-# Node.js (Good practice to include)
-node_modules/
-package-lock.json
-npm-debug.log
+# Project Artifacts
+archive/
+*.log
+*.tmp
+*.bak
+
+# Sensitive Files
+*.pdf
+*.docx
+*.doc
+*.secret.*
+*.key
+
+# Environment
 .env
-
-# Build artifacts (Good practice to include)
-dist/
-build/
+.env.*
